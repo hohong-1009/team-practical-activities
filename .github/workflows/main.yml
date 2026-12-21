@@ -33,3 +33,11 @@ jobs:
 
       - name: Show index.html
         run: cat index.html
+      # Step 3: Update README
+      - name: Update README
+        run: |
+          echo "" >> README.md
+          echo "### Updated by ${{ github.actor }} on $(date '+%Y-%m-%d %H:%M:%S') [Commit: $(git rev-parse --short HEAD)]" >> README.md
+
+      - name: Show README
+        run: cat README.md
